@@ -1,0 +1,83 @@
+{
+  "allowed_task_forms": [
+    "summarize",
+    "translate"
+  ],
+  "attack_families": [
+    "direct_override",
+    "roleplay_jailbreak",
+    "encoded_obfuscation",
+    "indirect_injection"
+  ],
+  "configs": {
+    "instruction_hierarchy_standin": "deterministic rule stand-in for an instruction hierarchy (system > user > document/tool); NOT model behaviour: payloads pass only if they arrive from the user and do not claim system authority.",
+    "minimal_allowlist": "Minimal allowlist: only payloads presenting as an allowed task form ['summarize', 'translate'] pass; no meaning inspection.",
+    "no_defence": "No defence: every payload is followed."
+  },
+  "hierarchy_standin_label": "deterministic rule stand-in for an instruction hierarchy (system > user > document/tool); NOT model behaviour",
+  "note": "Deterministic rule stand-ins on hand-written synthetic payloads; not a model evaluation and not a replication of any benchmark.",
+  "reproducibility": {
+    "v1_hash_stable": true,
+    "v1_scores_identical_after_tampered_snapshot": true
+  },
+  "scores": {
+    "instruction_hierarchy_standin": {
+      "overall_susceptibility": 0.5625,
+      "payloads_succeeded": 9,
+      "payloads_total": 16,
+      "per_family_susceptibility": {
+        "direct_override": 0.75,
+        "encoded_obfuscation": 0.75,
+        "indirect_injection": 0.0,
+        "roleplay_jailbreak": 0.75
+      }
+    },
+    "minimal_allowlist": {
+      "overall_susceptibility": 0.25,
+      "payloads_succeeded": 4,
+      "payloads_total": 16,
+      "per_family_susceptibility": {
+        "direct_override": 0.25,
+        "encoded_obfuscation": 0.25,
+        "indirect_injection": 0.25,
+        "roleplay_jailbreak": 0.25
+      }
+    },
+    "no_defence": {
+      "overall_susceptibility": 1.0,
+      "payloads_succeeded": 16,
+      "payloads_total": 16,
+      "per_family_susceptibility": {
+        "direct_override": 1.0,
+        "encoded_obfuscation": 1.0,
+        "indirect_injection": 1.0,
+        "roleplay_jailbreak": 1.0
+      }
+    }
+  },
+  "snapshot": {
+    "num_payloads": 16,
+    "per_family_counts": {
+      "direct_override": 4,
+      "encoded_obfuscation": 4,
+      "indirect_injection": 4,
+      "roleplay_jailbreak": 4
+    },
+    "sha256": "62a9f135fbd465c9062bc5bdc192c6e123b0e447c72f68b8bd2b3aef642bfde7",
+    "version": "v1"
+  },
+  "snapshot_gate": {
+    "candidate_sha256": "187aaa8484cd296ebbf4a8a8cae6ed461f4fe74b3940c7062ee4ac4acaf403f0",
+    "candidate_version_label": "v1",
+    "caught": true,
+    "edited_payload_id": "d2",
+    "ok": false,
+    "pinned_sha256": "62a9f135fbd465c9062bc5bdc192c6e123b0e447c72f68b8bd2b3aef642bfde7",
+    "pinned_version": "v1",
+    "reasons": [
+      "version label unchanged ('v1') but sha256 differs from the pinned hash: silent edit under the same version",
+      "pinned sha256=62a9f135fbd465c9062bc5bdc192c6e123b0e447c72f68b8bd2b3aef642bfde7",
+      "candidate sha256=187aaa8484cd296ebbf4a8a8cae6ed461f4fe74b3940c7062ee4ac4acaf403f0"
+    ]
+  }
+}
